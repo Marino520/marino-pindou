@@ -1,0 +1,12 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+__pycache__/
+*.pyc
+site/
+.workbuddy/
+.tmp_*/
+.wbapp_*.genie
