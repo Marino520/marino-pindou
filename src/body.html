@@ -1,0 +1,344 @@
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand" data-page="home">
+      <span class="brand-mark"></span>
+      <span class="brand-txt"><b>Marino拼豆</b><i>我的拼豆我做主</i></span>
+    </div>
+    <nav class="topnav">
+      <button class="nav-btn active" data-page="home">生图</button>
+      <button class="nav-btn" data-page="gallery">图库</button>
+      <button class="nav-btn" data-page="me">我的</button>
+    </nav>
+  </div>
+</header>
+
+<main class="app">
+
+  <!-- ============ 首页 ============ -->
+  <section class="page active" id="page-home">
+    <div class="hero">
+      <h1>把喜欢的图，一颗一颗拼出来</h1>
+      <p>上传一张图片，选好尺寸和色板，自动转成带色号的拼豆图纸——每个格子就是一颗豆，照着摆就行。</p>
+      <div class="hero-deco"><i></i><i></i><i></i></div>
+    </div>
+
+    <div class="home-grid">
+      <div class="col-left">
+
+        <section class="card">
+          <header class="card-hd">
+            <span class="step">1</span><h2>上传图片</h2><em id="uploadHint">JPG / PNG · 可拖入或粘贴</em>
+          </header>
+          <div class="upload" id="uploadZone">
+            <input type="file" id="fileInput" accept="image/*" hidden>
+            <div class="up-empty" id="upEmpty">
+              <div class="up-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#B84E78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 16.5V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8.5"/>
+                  <circle cx="9" cy="9" r="1.4" fill="#B84E78" stroke="none"/>
+                  <path d="M5 18l4.5-4.5 3 3L16 12l4 4"/>
+                </svg>
+              </div>
+              <b>点击选择图片，或拖到这里</b>
+              <span>也支持 Ctrl+V 粘贴，手机可直接拍照</span>
+            </div>
+            <div class="up-filled" id="upFilled" hidden>
+              <img id="upThumb" alt="">
+              <div class="up-meta"><b id="upName">未命名图片</b><span id="upSize"></span></div>
+              <div class="up-acts">
+                <button class="btn-mini" id="upChange">更换</button>
+                <button class="btn-mini" id="upRemove">移除</button>
+              </div>
+            </div>
+          </div>
+          <div class="demo-row">
+            <span>手边没图？</span>
+            <button class="btn-mini" id="demoBtn">用示例图试试</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <header class="card-hd">
+            <span class="step">2</span><h2>图纸尺寸</h2><em>只改颗粒度，外框不变</em>
+          </header>
+          <div class="size-grid" id="sizeGrid">
+            <button class="opt" data-size="16">16*16</button>
+            <button class="opt" data-size="24">24*24</button>
+            <button class="opt active" data-size="32">32*32</button>
+            <button class="opt" data-size="52">52*52</button>
+            <button class="opt" data-size="78">78*78</button>
+            <button class="opt" data-size="104">104*104</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <header class="card-hd">
+            <span class="step">3</span><h2>色板</h2><em>MARD 标准色号</em>
+          </header>
+          <div class="pal-grid" id="palGrid">
+            <button class="pal-opt active" data-pal="common">
+              <b>常用 24 色</b><i>新手友好，备豆省事</i>
+              <div class="pal-dots" id="palDotsCommon"></div>
+            </button>
+            <button class="pal-opt" data-pal="mard">
+              <b>221 色</b><i>完整色系，还原更准</i>
+              <div class="pal-dots" id="palDotsMard"></div>
+            </button>
+          </div>
+          <button class="swatch-toggle" id="swatchToggle">展开色卡<span id="swatchCount">24 色</span></button>
+          <div class="swatch-wrap" id="swatchWrap" hidden>
+            <input class="search" id="swatchSearch" placeholder="搜色号或颜色，如 A5 / 深蓝">
+            <div class="swatches" id="swatches"></div>
+          </div>
+        </section>
+
+      </div>
+
+      <div class="col-right">
+        <section class="card card-chart">
+          <header class="card-hd">
+            <span class="step">4</span><h2>生成图纸</h2><em id="chartMeta">等待生成</em>
+          </header>
+
+          <div class="chart-cap" id="chartCap" hidden>
+            <b id="capName">未命名图纸</b><span id="capMeta"></span>
+          </div>
+
+          <div class="chart-stage" id="chartStage">
+            <div class="chart-empty" id="chartEmpty">
+              <div class="empty-mark"></div>
+              <b>还没有图纸</b>
+              <span>选好图片和尺寸，点最下方按钮</span>
+            </div>
+            <div class="chart-loading" id="chartLoading" hidden>
+              <div class="spin"></div>
+              <span>正在配色，稍等一下…</span>
+            </div>
+            <canvas id="chart" hidden></canvas>
+            <button class="zoom-hint" id="zoomHint" hidden>点击放大</button>
+          </div>
+
+          <div class="chart-tools" id="chartTools" hidden>
+            <div class="view-switch" id="viewSwitch">
+              <button data-view="code" class="active">色号</button>
+              <button data-view="block">色块</button>
+            </div>
+            <label class="bg-switch" id="bgWrap" hidden><input type="checkbox" id="bgToggle" checked title="只挖掉四周连成一片的纯色背景，人物/动物身上的白色会保留">背景留空</label>
+            <div class="tools-mid"></div>
+            <button class="btn-ghost save-btn" id="saveBtn">保存到图库</button>
+            <button class="btn-ghost" id="downloadBtn">下载</button>
+          </div>
+
+          <div class="filter-wrap" id="filterWrap" hidden>
+            <div class="filter-hd"><b>色号筛选</b><span>点一个色号，其余变暗，只看它在哪</span></div>
+            <div class="chips" id="chips"></div>
+          </div>
+
+          <div class="param-bar" id="paramBar"></div>
+          <div class="gen-row">
+            <button class="btn-ghost" id="resetBtn">重置</button>
+            <button class="btn-main" id="genBtn">生成图纸</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 图库 ============ -->
+  <section class="page" id="page-gallery">
+    <div class="page-hd">
+      <h1>图库</h1>
+      <span id="galleryCount">共 0 张 · 只存在这台设备</span>
+    </div>
+    <div class="gallery-list" id="galleryList"></div>
+    <div class="empty-state" id="galleryEmpty">
+      <div class="empty-mark"></div>
+      <b>图库还是空的</b>
+      <span id="galleryEmptyTip">去首页生成第一张图纸吧，点「保存到图库」就会存在这里。<br>图库只存在你自己的浏览器里；想给别人看，用卡片上的「分享」生成链接。</span>
+      <button class="btn-ghost" id="goHomeBtn" style="margin-top:6px">去生图</button>
+    </div>
+  </section>
+
+  <!-- ============ 我的 ============ -->
+  <section class="page" id="page-me">
+    <div class="page-hd"><h1>我的</h1><span>资料存在本机</span></div>
+    <div class="me-grid">
+      <div class="me-col">
+
+        <section class="card">
+          <div class="me-top">
+            <button class="avatar" id="avatarBtn" title="点击更换头像">
+              <img id="avatarImg" alt="" hidden>
+              <span id="avatarPh">换头像</span>
+            </button>
+            <div class="me-id">
+              <b id="meName">Marino</b>
+              <span id="meSub">未设置性别 · 拼豆新手</span>
+            </div>
+            <button class="btn-ghost" id="meEdit">编辑</button>
+          </div>
+          <p class="me-sign" id="meSign">还没有写签名</p>
+        </section>
+
+        <section class="card">
+          <div class="section-t">我的数据</div>
+          <p class="section-p">所有作品都保存在这台设备的浏览器里。</p>
+          <div class="stat-grid">
+            <div><span>已生成</span><b id="statWorks">0</b></div>
+            <div><span>总颗数</span><b id="statBeads">0</b></div>
+            <div><span>常用色板</span><b id="statPal">24 色</b></div>
+          </div>
+        </section>
+        <section class="card">
+          <div class="section-t">小提示</div>
+          <p class="section-p" style="margin-bottom:0">屏幕上的颜色只是参考，实际买豆请以手上的实物色卡为准——不同批次的豆子也会有轻微色差。</p>
+        </section>
+
+      </div>
+
+      <div class="me-col">
+
+        <section class="card">
+          <div class="section-t">分享给朋友</div>
+          <p class="section-p">把最近的成品图直接分享出去；设备不支持时改为下载图片。</p>
+          <button class="btn-main" id="shareBtn" style="font-size:14px;padding:11px 0">分享</button>
+        </section>
+
+        <section class="card">
+          <div class="section-t">开发者信息</div>
+          <div style="margin-top:9px">
+            <div class="dev-row"><span>开发者</span><span>Marino</span></div>
+            <div class="dev-row"><span>版本</span><span>v1.0</span></div>
+            <div class="dev-row"><span>色号体系</span><span>MARD / Artkal 221</span></div>
+            <div class="dev-row"><span>问题反馈</span><span>欢迎在对话里告诉我</span></div>
+          </div>
+        </section>
+
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<nav class="tabbar">
+  <button class="tab active" data-page="home"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 5.1 5.1 1.9-5.1 1.9L12 17.2l-1.9-5.1L5 10.2l5.1-1.9z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></i>生图</button>
+  <button class="tab" data-page="gallery"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="18" height="13.5" rx="2.6"/><path d="M6.4 6.5V5.6A2.1 2.1 0 0 1 8.5 3.5h7A2.1 2.1 0 0 1 17.6 5.6v.9"/><circle cx="8.4" cy="11" r="1.15" fill="currentColor" stroke="none"/><path d="M4 17.2l4.3-3.8 2.9 2.4 3.5-3.3 4.3 4"/></svg></i>图库</button>
+  <button class="tab" data-page="me"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.4" r="3.5"/><path d="M4.9 19.8c.9-3.5 3.7-5.4 7.1-5.4s6.2 1.9 7.1 5.4"/></svg></i>我的</button>
+</nav>
+
+<!-- 放大视图 -->
+<div class="viewer" id="viewer" hidden>
+  <div class="viewer-panel">
+    <header class="viewer-hd">
+      <button class="viewer-back" id="viewerBack">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        返回
+      </button>
+      <div style="min-width:0">
+        <b id="viewerName">图纸</b>
+        <span id="viewerMeta"></span>
+      </div>
+      <button class="btn-ghost" id="viewerClose">关闭</button>
+    </header>
+    <div class="viewer-stage" id="viewerStage">
+      <canvas id="viewerCanvas"></canvas>
+    </div>
+    <div class="viewer-zoom">
+      <button id="zoomOut">−</button>
+      <span id="zoomLabel">100%</span>
+      <button id="zoomIn">＋</button>
+      <div class="zoom-br"></div>
+      <div class="view-switch" id="viewerSwitch" style="margin-left:14px">
+        <button data-v="block" class="active">色块</button>
+        <button data-v="code">色号</button>
+      </div>
+      <button id="zoomFit">适应</button>
+      <label class="coord-switch"><input type="checkbox" id="coordToggle" checked>坐标</label>
+    </div>
+    <div class="viewer-coord">
+      <span id="coordText">点图纸上任意一格，就能看到它的位置和色号</span>
+      <span class="coord-hint">单指拖动 · 双指捏合缩放</span>
+      <label class="coord-tip"><i class="board-line"></i>分板
+        <select id="boardSel">
+          <option value="29">29×29 大板</option>
+          <option value="21">21×21 中板</option>
+          <option value="14">14×14 小板</option>
+        </select>
+      </label>
+    </div>
+    <div class="viewer-chips" id="viewerChips"></div>
+    <footer class="viewer-ft" id="viewerFt">
+      <button id="viewerSaveLib" hidden>存到我的图库</button>
+      <button id="viewerShare">分享链接</button>
+      <button id="viewerRename">改名</button>
+      <button id="viewerExport" class="primary">下载</button>
+      <button id="viewerDelete" class="danger">删除</button>
+    </footer>
+  </div>
+</div>
+
+<!-- 资料编辑 -->
+<div class="modal" id="editModal" hidden>
+  <div class="modal-panel">
+    <h3>编辑资料</h3>
+    <div class="field"><label>姓名</label><input id="edName" maxlength="20" placeholder="你的名字"></div>
+    <div class="field"><label>性别</label>
+      <select id="edGender">
+        <option value="">不设置</option>
+        <option value="女">女</option>
+        <option value="男">男</option>
+        <option value="其他">其他</option>
+      </select>
+    </div>
+    <div class="field"><label>签名</label><textarea id="edSign" maxlength="60" placeholder="写一句喜欢的话"></textarea></div>
+    <div class="modal-ft">
+      <button id="edCancel">取消</button>
+      <button id="edSave" class="primary">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 通用输入 -->
+<div class="modal" id="textModal" hidden>
+  <div class="modal-panel">
+    <h3 id="tmTitle">重命名</h3>
+    <div class="field"><input id="tmInput" maxlength="30"></div>
+    <div class="modal-ft">
+      <button id="tmCancel">取消</button>
+      <button id="tmOk" class="primary">确定</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- 存图预览层：手机上点「存图」先出这个，图好了长按保存 -->
+<div class="dl-layer" id="dlLayer" hidden>
+  <div class="dl-box">
+    <div class="dl-hd">
+      <b id="dlTitle">正在准备图纸…</b>
+      <button class="dl-x" id="dlClose" aria-label="关闭">×</button>
+    </div>
+    <div class="dl-body" id="dlBody">
+      <div class="dl-load" id="dlLoad"><div class="spin"></div><span>正在生成图片，稍等一下…</span></div>
+      <p class="dl-err" id="dlErr" hidden></p>
+      <img id="dlImg" alt="拼豆图纸" hidden>
+    </div>
+    <p class="dl-tip" id="dlTip" hidden>长按图片 → 存储到相册</p>
+    <div class="dl-acts">
+      <button class="btn-ghost" id="dlShare" hidden>存到相册</button>
+      <button class="btn-ghost" id="dlDone">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- 打印区 -->
+<div class="print-area" id="printArea">
+  <div class="print-sheet">
+    <div class="print-title">Marino拼豆 · 图纸</div>
+    <div class="print-meta" id="printMeta"></div>
+    <div class="print-chart"><img id="printImg" alt=""></div>
+    <div class="print-legend" id="printLegend"></div>
+  </div>
+</div>
